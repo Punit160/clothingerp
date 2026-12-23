@@ -1,0 +1,151 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Party {
+  id          String @id
+  code        String @unique
+  name        String
+  type        String
+  gstin       String
+  phone       String
+  email       String
+  address     String
+  city        String
+  state       String
+  stateCode   String
+  creditLimit Float
+  balance     Float
+  status      String
+}
+
+model Item {
+  id            String  @id
+  code          String  @unique
+  sku           String
+  barcode       String
+  name          String
+  aliases       String?
+  line          String?
+  stream        String?
+  piecesPerBox  Int?
+  category      String
+  brand         String
+  hsn           String
+  gstRate       Float
+  uom           String
+  mrp           Float
+  salePrice     Float
+  purchasePrice Float
+  reorderLevel  Float
+  status        String
+  trackBatch    Boolean
+  trackExpiry   Boolean
+  priceLists    Json
+  sizes         Json
+  colours       Json
+  variants      Json
+  images        Json
+}
+
+model Stock {
+  id        String @id
+  itemId    String
+  warehouse String
+  qty       Float
+
+  @@unique([itemId, warehouse])
+}
+
+model Invoice {
+  id            String @id
+  kind          String
+  number        String
+  date          String
+  partyId       String
+  partyName     String
+  gstin         String
+  placeOfSupply String
+  stateCode     String
+  warehouse     String
+  status        String
+  notes         String
+  lines         Json
+  taxable       Float
+  cgst          Float
+  sgst          Float
+  igst          Float
+  roundOff      Float
+  total         Float
+}
+
+model Grn {
+  id            String @id
+  number        String
+  date          String
+  supplierId    String
+  supplierName  String
+  gstin         String
+  placeOfSupply String
+  stateCode     String
+  poRef         String
+  invoiceNo     String
+  invoiceDate   String
+  warehouse     String
+  status        String
+  lines         Json
+  subtotal      Float
+  discount      Float
+  taxable       Float
+  cgst          Float
+  sgst          Float
+  igst          Float
+  roundOff      Float
+  total         Float
+}
+
+model PosBill {
+  id           String  @id
+  held         Boolean
+  number       String
+  date         String
+  branchId     String
+  warehouse    String
+  customerId   String
+  customerName String
+  stateCode    String
+  status       String
+  lines        Json
+  tenders      Json
+  taxable      Float
+  cgst         Float
+  sgst         Float
+  igst         Float
+  roundOff     Float
+  total        Float
+}
+
+model Loyalty {
+  key    String @id
+  points Float
+}
+
+model Register {
+  id     String @id
+  module String
+  number String
+  date   String
+  status String
+  values Json
+  lines  Json
+}
+
+model Meta {
+  id      String @id
+  payload Json
+}
