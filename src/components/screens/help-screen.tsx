@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Clock, Globe, Mail, MapPin, Phone } from "lucide-react";
 import { FormSection } from "@/components/erp/form-section";
 import { GuardedLink } from "@/components/erp/guarded-link";
@@ -32,7 +33,7 @@ export function HelpScreen() {
       <div className="page-scroll min-h-0 flex-1 space-y-6 overflow-auto overscroll-contain">
         <section className="grid gap-6 rounded-lg border border-border bg-card p-6 shadow-soft lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
           <a className="flex items-center justify-center rounded-lg border border-border bg-background p-5" href={SYNENTRIX.website} target="_blank" rel="noopener noreferrer">
-            <img src={SYNENTRIX.logo} alt={`${SYNENTRIX.name} logo`} className="h-auto w-full max-w-[220px]" />
+            <Image src={SYNENTRIX.logo} alt={`${SYNENTRIX.name} logo`} width={220} height={80} className="h-auto w-full max-w-[220px]" />
           </a>
           <div className="min-w-0">
             <p className="text-label font-semibold uppercase tracking-wide text-primary">Development partner</p>
