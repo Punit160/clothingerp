@@ -34,3 +34,17 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# api books
+/backend/node_modules
+/backend/data/*.json
+
+# user uploads: pictures and documents stay off git
+/uploads/*
+!/uploads/.gitkeep
+/public/uploads/*
+!/public/uploads/.gitkeep
+/backend/uploads/*
+!/backend/uploads/.gitkeep
+/backend/data/uploads/*
+!/backend/data/uploads/.gitkeep

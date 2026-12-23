@@ -1,0 +1,8 @@
+import type { Metadata } from "next";
+import { StockScreen } from "@/components/screens/stock-screen";
+
+export const metadata: Metadata = { title: "Stock" };
+
+export default function InventoryPage() {
+  return <StockScreen />;
+}
